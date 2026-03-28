@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinemactu - International</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="https://p16-common-sign.tiktokcdn-eu.com/tos-no1a-avt-0068c001-no/f8be5d92b53dd8e9c014b896a35324d6~tplv-tiktokx-cropcenter:1080:1080.jpeg?dr=10399&refresh_token=b6ff698d&x-expires=1774558800&x-signature=d0AgVtzXiU9airQ1IjAv2lR1sa0%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=81f88b70&idc=no1a" type="image/jpeg">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Barre d'outils en haut à droite -->
+    <div class="top-toolbar">
+        <a href="#" onclick="toggleSearch()" title="Rechercher">
+            <i class="fas fa-search"></i>
+        </a>
+        <a href="profil.html" title="Mon profil">
+            <i class="fas fa-user"></i>
+        </a>
+    </div>
+
+    <!-- Barre de recherche -->
+    <div class="search-overlay" id="searchOverlay">
+        <input type="text" placeholder="Rechercher des articles, films, actualités..." id="searchInput">
+        <button class="close-search" onclick="toggleSearch()">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+
+    <header>
+        
+    </header>
+<img src="https://p16-common-sign.tiktokcdn-eu.com/tos-no1a-avt-0068c001-no/f8be5d92b53dd8e9c014b896a35324d6~tplv-tiktokx-cropcenter:1080:1080.jpeg?dr=10399&refresh_token=b6ff698d&x-expires=1774558800&x-signature=d0AgVtzXiU9airQ1IjAv2lR1sa0%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=81f88b70&idc=no1a" width="300" margin-left="1000">
+    <nav>
+    <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="actualites.html">Actualités</a></li>
+        <li><a href="critiques.html">Critiques</a></li>
+        <li><a href="international.html">International</a></li>
+    </ul>
+</nav>
+    <article>
+        <h2>"Bienvenue dans International"</h2>
+        
+    </article>
+    
+    <!-- Barre de navigation PWA pour mobile -->
+    <nav class="pwa-nav">
+        <a href="index.html">
+            <i class="fas fa-home icon"></i>
+            <span>Accueil</span>
+        </a>
+        <a href="actualites.html">
+            <i class="fas fa-newspaper icon"></i>
+            <span>Actualités</span>
+        </a>
+        <a href="critiques.html">
+            <i class="fas fa-star icon"></i>
+            <span>Critiques</span>
+        </a>
+        <a href="international.html" class="active">
+            <i class="fas fa-globe icon"></i>
+            <span>International</span>
+        </a>
+    </nav>
+</body>
+</html>
+
+<script>
+function toggleSearch() {
+    const searchOverlay = document.getElementById('searchOverlay');
+    searchOverlay.classList.toggle('active');
+    
+    if (searchOverlay.classList.contains('active')) {
+        document.getElementById('searchInput').focus();
+    }
+}
+
+// Fermer la recherche avec la touche Escape
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+        const searchOverlay = document.getElementById('searchOverlay');
+        if (searchOverlay.classList.contains('active')) {
+            toggleSearch();
+        }
+    }
+});
+
+// Recherche simple
+document.getElementById('searchInput').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+        const searchTerm = e.target.value.toLowerCase();
+        if (searchTerm) {
+            // Rediriger vers une page de résultats de recherche
+            window.location.href = `search.html?q=${encodeURIComponent(searchTerm)}`;
+        }
+    }
+});
+</script>

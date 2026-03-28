@@ -1,0 +1,24 @@
+{
+  "name": "Cinemactu",
+  "short_name": "Cinemactu",
+  "description": "Application d'actualités cinématographiques",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#e50914",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "https://p16-common-sign.tiktokcdn-eu.com/tos-no1a-avt-0068c001-no/f8be5d92b53dd8e9c014b896a35324d6~tplv-tiktokx-cropcenter:1080:1080.jpeg?dr=10399&refresh_token=b6ff698d&x-expires=1774558800&x-signature=d0AgVtzXiU9airQ1IjAv2lR1sa0%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=81f88b70&idc=no1a",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://p16-common-sign.tiktokcdn-eu.com/tos-no1a-avt-0068c001-no/f8be5d92b53dd8e9c014b896a35324d6~tplv-tiktokx-cropcenter:1080:1080.jpeg?dr=10399&refresh_token=b6ff698d&x-expires=1774558800&x-signature=d0AgVtzXiU9airQ1IjAv2lR1sa0%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=81f88b70&idc=no1a",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}

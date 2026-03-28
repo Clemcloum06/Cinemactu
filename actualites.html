@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinemactu - Actualités</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="https://p16-common-sign.tiktokcdn-eu.com/tos-no1a-avt-0068c001-no/f8be5d92b53dd8e9c014b896a35324d6~tplv-tiktokx-cropcenter:1080:1080.jpeg?dr=10399&refresh_token=b6ff698d&x-expires=1774558800&x-signature=d0AgVtzXiU9airQ1IjAv2lR1sa0%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=81f88b70&idc=no1a" type="image/jpeg">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Barre d'outils en haut -->
+    <div class="top-toolbar">
+        <a href="profil.html" class="profile-icon" title="Mon profil">
+            <i class="fas fa-user"></i>
+        </a>
+        <a href="#" class="search-icon" onclick="toggleSearch()" title="Rechercher">
+            <i class="fas fa-search"></i>
+        </a>
+    </div>
+
+    <!-- Barre de recherche -->
+    <div class="search-overlay" id="searchOverlay">
+        <div class="search-container">
+            <input type="text" placeholder="Rechercher des articles, films, actualités..." id="searchInput">
+            <button class="close-search" type="button">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="search-results" id="searchResults"></div>
+    </div>
+
+    <header>
+        
+    </header>
+    <img src="https://p16-common-sign.tiktokcdn-eu.com/tos-no1a-avt-0068c001-no/f8be5d92b53dd8e9c014b896a35324d6~tplv-tiktokx-cropcenter:1080:1080.jpeg?dr=10399&refresh_token=b6ff698d&x-expires=1774558800&x-signature=d0AgVtzXiU9airQ1IjAv2lR1sa0%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=81f88b70&idc=no1a" width="300" margin-left="1000">
+<nav>
+    <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="actualites.html">Actualités</a></li>
+        <li><a href="critiques.html">Critiques</a></li>
+        <li><a href="international.html">International</a></li>
+    </ul>
+</nav>
+    <article>
+        <h2>"Bienvenue dans Actualités"</h2>
+        
+    </article>
+    
+    <!-- Barre de navigation PWA pour mobile -->
+    <nav class="pwa-nav">
+        <a href="index.html">
+            <i class="fas fa-home icon"></i>
+            <span>Accueil</span>
+        </a>
+        <a href="actualites.html" class="active">
+            <i class="fas fa-newspaper icon"></i>
+            <span>Actualités</span>
+        </a>
+        <a href="critiques.html">
+            <i class="fas fa-star icon"></i>
+            <span>Critiques</span>
+        </a>
+        <a href="international.html">
+            <i class="fas fa-globe icon"></i>
+            <span>International</span>
+        </a>
+    </nav>
+</body>
+</html>
+
+<script>
+// Base de données d'articles pour la recherche
+const articles = [
+    {
+        title: "Oscars 2026 : Le sacre attendu d'une nuit historique",
+        excerpt: "La 98ème cérémonie des Oscars s'est tenue hier soir au Dolby Theatre et a mis fin à une Award Season très endurante...",
+        author: "Clément Aubert",
+        date: "16 mars 2026",
+        url: "index.html",
+        category: "Actualités"
+    },
+    {
+        title: "Bienvenue dans Actualités",
+        excerpt: "Découvrez toutes les actualités du cinéma...",
+        author: "Rédaction",
+        date: "2026",
+        url: "actualites.html",
+        category: "Actualités"
+    },
+    {
+        title: "Bienvenue dans Critiques",
+        excerpt: "Découvrez nos critiques de films...",
+        author: "Rédaction",
+        date: "2026",
+        url: "critiques.html",
+        category: "Critiques"
+    },
+    {
+        title: "Bienvenue dans International",
+        excerpt: "Découvrez les actualités cinématographiques internationales...",
+        author: "Rédaction",
+        date: "2026",
+        url: "international.html",
+        category: "International"
+    }
+];
+
+function toggleSearch() {
+    const searchOverlay = document.getElementById('searchOverlay');
+    searchOverlay.classList.toggle('active');
+    
+    if (searchOverlay.classList.contains('active')) {
+        document.getElementById('searchInput').focus();
+    } else {
+        // Effacer les résultats quand on ferme
+        document.getElementById('searchResults').innerHTML = '';
+        document.getElementById('searchInput').value = '';
+    }
+}
+
+// Fonction de recherche
+function performSearch(searchTerm) {
+    const searchResults = document.getElementById('searchResults');
+    
+    if (!searchTerm) {
+        searchResults.innerHTML = '';
+        return;
+    }
+    
+    const results = articles.filter(article => 
+        article.title.toLowerCase().includes(searchTerm) ||
+        article.excerpt.toLowerCase().includes(searchTerm) ||
+        article.category.toLowerCase().includes(searchTerm)
+    );
+    
+    if (results.length === 0) {
+        searchResults.innerHTML = '<div class="no-results">Aucun résultat trouvé pour "' + searchTerm + '"</div>';
+    } else {
+        searchResults.innerHTML = results.map(article => `
+            <div class="search-result-item" onclick="window.location.href='${article.url}'">
+                <h3>${article.title}</h3>
+                <p>${article.excerpt.substring(0, 100)}...</p>
+                <div class="meta">${article.category} • ${article.date} • ${article.author}</div>
+            </div>
+        `).join('');
+    }
+}
+
+// Fermer la recherche avec la touche Escape
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+        const searchOverlay = document.getElementById('searchOverlay');
+        if (searchOverlay.classList.contains('active')) {
+            toggleSearch();
+        }
+    }
+});
+
+// Recherche en temps réel
+document.getElementById('searchInput').addEventListener('input', function(e) {
+    const searchTerm = e.target.value.toLowerCase().trim();
+    performSearch(searchTerm);
+});
+
+// Recherche avec Entrée
+document.getElementById('searchInput').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+        const searchTerm = e.target.value.toLowerCase().trim();
+        if (searchTerm) {
+            // Afficher tous les résultats au lieu de rediriger
+            performSearch(searchTerm);
+        }
+    }
+});
+
+// Gérer le clic sur la croix pour effacer la recherche
+document.addEventListener('DOMContentLoaded', function() {
+    const closeBtn = document.querySelector('.close-search');
+    const searchInput = document.getElementById('searchInput');
+    const searchResults = document.getElementById('searchResults');
+    
+    if (closeBtn && searchInput && searchResults) {
+        closeBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation(); // Empêcher la propagation
+            searchInput.value = '';
+            searchResults.innerHTML = '';
+            searchInput.focus();
+            console.log('Croix cliquée - texte et résultats effacés'); // Pour débogage
+        });
+    }
+});
+</script>
